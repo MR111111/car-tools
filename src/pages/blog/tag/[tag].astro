@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('blog');
+  const allPosts = await getCollection('blog', ({ data }) => !data.noindex);
   const tagSet = new Set<string>();
   for (const p of allPosts) for (const t of p.data.tags) tagSet.add(t);
   return [...tagSet].map(tag => ({

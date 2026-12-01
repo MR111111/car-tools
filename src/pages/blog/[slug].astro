@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 // 関連記事（同タグ重複数の多い順、上位3件）
-const allPosts = await getCollection('blog');
+const allPosts = await getCollection('blog', ({ data }) => !data.noindex);
 const related = allPosts
   .filter(p => p.id !== post.id && p.data.tags.some((t: string) => post.data.tags.includes(t)))
   .map(p => ({
@@ -30,6 +30,7 @@ const related = allPosts
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
+  noindex={post.data.noindex}
   breadcrumbs={[
     { name: 'ホーム', url: '/' },
     { name: 'ブログ', url: '/blog/' },
