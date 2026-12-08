@@ -1,0 +1,2 @@
+# auto-blog-updater が問いの一覧(sites/<name>.questions.yaml)から書いた問い。ここにある問いは二度と書かない
+自賠責保険料はいくら？車種別・契約期間別の金額と加入のしかた
