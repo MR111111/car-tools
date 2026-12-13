@@ -25,6 +25,10 @@ const related = allPosts
   .sort((a, b) => b.overlap - a.overlap || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
   .slice(0, 3)
   .map(x => x.post);
+
+// タグのページは検索に出す記事(noindex でない)のタグにしか作られない。
+// noindex の記事にしか無いタグはリンクにすると 404 になるので、文字だけにする。
+const tagsWithPage = new Set(allPosts.flatMap((p) => p.data.tags));
 ---
 
 <BaseLayout
@@ -40,8 +44,10 @@ const related = allPosts
   <article class="max-w-2xl">
     <header class="mb-8">
       <div class="flex flex-wrap gap-2 mb-3">
-        {post.data.tags.map((tag: string) => (
+        {post.data.tags.map((tag: string) => tagsWithPage.has(tag) ? (
           <a href={`/blog/tag/${encodeURIComponent(tag)}/`} class="text-xs bg-sky-100 text-sky-700 hover:bg-sky-200 px-2 py-1 rounded-full transition-colors">{tag}</a>
+        ) : (
+          <span class="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-full">{tag}</span>
         ))}
       </div>
       <h1 class="text-3xl font-bold text-gray-900 leading-tight mb-3">{post.data.title}</h1>
